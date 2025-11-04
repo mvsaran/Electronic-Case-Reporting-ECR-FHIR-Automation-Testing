@@ -1,0 +1,44 @@
+{
+  "resourceType": "Bundle",
+  "type": "message",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "MessageHeader",
+        "eventCoding": {
+          "system": "http://hl7.org/fhir/message-events",
+          "code": "ecr"
+        },
+        "source": {
+          "name": "Intergy-EHR",
+          "endpoint": "https://hapi.fhir.org/baseR4"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "ECR-PATIENT-001",
+        "name": [{ "family": "Doe", "given": ["John"] }],
+        "gender": "male",
+        "birthDate": "1980-02-20"
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "ECR-CONDITION-001",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "6142004",
+              "display": "Influenza"
+            }
+          ]
+        },
+        "subject": { "reference": "Patient/ECR-PATIENT-001" }
+      }
+    }
+  ]
+}
